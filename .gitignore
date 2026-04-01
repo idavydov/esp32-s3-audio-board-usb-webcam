@@ -1,0 +1,17 @@
+/build/
+/.pio/
+/_components_platformio_dump/
+/managed_components/
+/examples/
+/include/
+/lib/
+/test/
+/platformio.ini
+/cap_%d
+/sdkconfig
+/sdkconfig.*
+!/sdkconfig.defaults
+/dependencies.lock.old
+/.DS_Store
+/.idea/
+/.vscode/
