@@ -1,7 +1,7 @@
 /*
  * ESP32-S3-AUDIO-Board USB MJPEG webcam.
  *
- * OV5640 frames are captured in YUV422 at QVGA and JPEG-encoded in software
+ * OV5640 frames are captured in YUV422 at VGA and JPEG-encoded in software
  * on the ESP32-S3 before being streamed through the UVC device.
  */
 
@@ -21,10 +21,10 @@ static const char *TAG = "usb_webcam";
 
 #define CAMERA_XCLK_FREQ_HZ   20000000
 #define CAMERA_PIXEL_FORMAT   PIXFORMAT_YUV422
-#define CAMERA_FRAME_SIZE     FRAMESIZE_QVGA
+#define CAMERA_FRAME_SIZE     FRAMESIZE_VGA
 #define CAMERA_FB_COUNT       2
-#define CAMERA_JPEG_QUALITY   12
-#define UVC_TRANSFER_BUF_SIZE (32 * 1024)
+#define CAMERA_JPEG_QUALITY   18
+#define UVC_TRANSFER_BUF_SIZE (64 * 1024)
 
 typedef struct {
     camera_fb_t *cam_fb;
@@ -101,7 +101,8 @@ static esp_err_t camera_start_cb(uvc_format_t format, int width, int height, int
     ESP_LOGI(TAG, "camera start format=%d width=%d height=%d rate=%d", format, width, height, rate);
 
     ESP_RETURN_ON_FALSE(format == UVC_FORMAT_JPEG, ESP_ERR_NOT_SUPPORTED, TAG, "only MJPEG is supported");
-    ESP_RETURN_ON_FALSE(width == 320 && height == 240, ESP_ERR_NOT_SUPPORTED, TAG, "only QVGA is supported");
+    ESP_RETURN_ON_FALSE(width == UVC_FRAMES_INFO[0][0].width && height == UVC_FRAMES_INFO[0][0].height,
+                        ESP_ERR_NOT_SUPPORTED, TAG, "only the configured frame size is supported");
 
     return camera_init();
 }
