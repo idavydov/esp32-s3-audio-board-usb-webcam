@@ -24,23 +24,18 @@ Current default stream:
 
 ## Requirements
 
-- ESP-IDF `v6.0`
-- The user-provided activation script:
-  - `source "/home/idavydov/.espressif/tools/activate_idf_v6.0.sh"`
+- ESP-IDF `v6.0` ([installation](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/get-started/index.html))
 
 ## Build
 
 ```bash
-set +o noclobber
-source "/home/idavydov/.espressif/tools/activate_idf_v6.0.sh"
-cd /home/idavydov/arduino/webcam
-"$IDF_PYTHON_ENV_PATH/bin/python" "$IDF_PATH/tools/idf.py" build
+idf.py build
 ```
 
 ## Flash
 
 ```bash
-"$IDF_PYTHON_ENV_PATH/bin/python" "$IDF_PATH/tools/idf.py" -p /dev/ttyACM0 flash
+idf.py -p /dev/ttyACM0 flash
 ```
 
 In the normal case, flashing should work directly over `USB Serial/JTAG`.
@@ -120,5 +115,5 @@ That path was validated with:
 If you need to regenerate `sdkconfig` from defaults:
 
 ```bash
-"$IDF_PYTHON_ENV_PATH/bin/python" "$IDF_PATH/tools/idf.py" reconfigure
+idf.py reconfigure
 ```
