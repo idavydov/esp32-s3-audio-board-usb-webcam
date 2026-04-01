@@ -2,6 +2,10 @@
 
 ESP-IDF project for turning the `ESP32-S3-AUDIO-Board` with an `OV5640` camera into a native USB UVC webcam on Ubuntu.
 
+Board reference:
+
+- Waveshare wiki: https://www.waveshare.com/wiki/ESP32-S3-AUDIO-Board
+
 The current firmware uses this pipeline:
 
 - `OV5640` capture in `YUV422`
@@ -10,8 +14,13 @@ The current firmware uses this pipeline:
 
 Current default stream:
 
-- `320x240`
-- `10 fps` target
+- `640x480`
+- `5 fps` target
+
+## Notes
+
+- The current frame rates are conservative bring-up values, not tuned limits. Higher rates may be possible after more testing.
+- If the camera is used for a long time, make sure the camera module has some way to dissipate heat. This matters especially for mechanically constrained setups, such as mounting around an empty microSD card slot.
 
 ## Requirements
 
@@ -33,6 +42,15 @@ cd /home/idavydov/arduino/webcam
 ```bash
 "$IDF_PYTHON_ENV_PATH/bin/python" "$IDF_PATH/tools/idf.py" -p /dev/ttyACM0 flash
 ```
+
+In the normal case, flashing should work directly over `USB Serial/JTAG`.
+
+If flashing does not start because the board is already running the UVC firmware and does not re-enter download mode cleanly:
+
+1. Press and hold `BOOT`.
+2. Connect the board to the computer.
+3. Release `BOOT`.
+4. Run the flash command.
 
 After boot, the firmware disables `USB Serial/JTAG` and hands the USB port to the UVC device. That means:
 
